@@ -17,6 +17,7 @@ trap 'rm -rf "$BUILD"' EXIT
 APP="$BUILD/bunrecord.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp source/Info.plist "$APP/Contents/Info.plist"
+cp assets/bunrecord.icns "$APP/Contents/Resources/bunrecord.icns"
 FLAGS=(-swift-version 5 -O)
 DEV="$(xcode-select -p)"
 DIR="$DEV/usr/include/swift"
