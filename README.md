@@ -99,8 +99,6 @@ Try it on a spare PSD first. These are the settings I'd start with:
 
 Choose a separate project folder for each painting. Start recording, switch back to Photoshop and draw as usual. When you're done, pause the recording and export an MP4. The original JPEG frames are kept.
 
-The interval isn't a promise to take a picture at an exact second. bunrecord waits for about two seconds without input and may skip a frame if you start drawing again.
-
 <h2><img src="assets/readme/en-privacy.svg" alt="Performance and privacy"></h2>
 
 The Bridge reads the canvas pixels through Photoshop's Imaging API. It doesn't duplicate, close or save your document, merge any layers, or switch document windows. The separate app handles file writing and JPEG encoding.

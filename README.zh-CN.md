@@ -99,8 +99,6 @@ bash Install.command
 
 每张画最好使用单独的项目文件夹。点击开始录制后，切回 Photoshop 正常画画就好。画完暂停录制，导出 MP4，原始 JPEG 图片也会保留。
 
-采样间隔不代表到了那个时间就一定要截图。软件会等待约两秒的操作间隙，如果你又开始画了，有可能跳过这次采集。
-
 <h2><img src="assets/readme/zh-privacy.svg" alt="性能和隐私"></h2>
 
 插件通过 Photoshop 的 Imaging API 读取画布像素，不需要复制、关闭或保存 PSD，也不合并图层或切换文档窗口。图片编码和写入文件由独立的软件在后台完成。
