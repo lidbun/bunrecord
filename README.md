@@ -13,6 +13,10 @@ It saves snapshots of your canvas while you work, then turns them into a timelap
 
 **1.0** · macOS · [MIT License](LICENSE)
 
+**[Download bunrecord 1.0 for macOS — installation preview (ZIP)](https://raw.githubusercontent.com/lidbun/bunrecord/main/downloads/bunrecord-1.0-macOS-test.zip)**
+
+This first-install package is available for anyone who'd like to try it. The recorder works on my own Mac with Photoshop 2025; the complete installer hasn't been tested on another Mac yet.
+
 <h2><img src="assets/readme/en-features.svg" alt="What it does"></h2>
 
 - Records the canvas itself, not the Photoshop toolbars, desktop, cursor or canvas zoom.
@@ -29,9 +33,19 @@ It saves snapshots of your canvas while you work, then turns them into a timelap
 
 <h2><img src="assets/readme/en-installation.svg" alt="Getting started"></h2>
 
-### First time using bunrecord
+### Installation preview (download ZIP)
 
-This is a source-code release, not a finished one-click installer. I haven't tested the entire first-time setup on another Mac yet.
+Download the test ZIP above, extract it into Downloads, save your work and quit Photoshop and bunrecord completely. Then run:
+
+```bash
+bash ~/Downloads/bunrecord-1.0/Install.command
+```
+
+The script builds bunrecord on your Mac and uses Adobe's official UPIA tool to install the included CCX candidate when needed. If Apple's Command Line Tools are missing, run `xcode-select --install` and try again. Adobe may require its own installer or sign-in; don't bypass its checks. The new installer and CCX package have not yet been validated on a clean Mac. See the bilingual README included in the ZIP for the full steps, including the one-time Bridge connection.
+
+### Alternative: build from the repository
+
+If you prefer to build the app and load the Bridge yourself, follow these steps.
 
 1. Download the repository (Code → Download ZIP) or clone it. Open its folder in Terminal. If Apple's Command Line Tools aren't installed, run:
 

@@ -13,6 +13,10 @@ bunrecord 只记录画布。它会在画画的间隙保存一张图片，最后�
 
 **1.0** · macOS · [MIT 开源协议](LICENSE)
 
+**[下载 bunrecord 1.0 macOS 首次安装测试包（ZIP）](https://raw.githubusercontent.com/lidbun/bunrecord/main/downloads/bunrecord-1.0-macOS-test.zip)**
+
+现在可以下载试用了。录制程序已经在我自己的 Mac 和 Photoshop 2025 上跑通，但这一整套首次安装流程还没有在另一台 Mac 上测试过。
+
 <h2><img src="assets/readme/zh-features.svg" alt="功能"></h2>
 
 - 只记录画布，不录制 Photoshop 工具栏、桌面和光标；缩放画布也不会改变录制画面。
@@ -29,9 +33,19 @@ bunrecord 只记录画布。它会在画画的间隙保存一张图片，最后�
 
 <h2><img src="assets/readme/zh-installation.svg" alt="安装方法"></h2>
 
-### 第一次使用 bunrecord
+### 首次安装测试包（下载 ZIP）
 
-现在公开的是源码，还不是一个完整的一键安装包。我还没有在另一台 Mac 上测试过从零开始安装的流程。
+下载上面的测试包，解压到 Downloads。保存文件，完全退出 Photoshop 和 bunrecord，然后在终端运行：
+
+```bash
+bash ~/Downloads/bunrecord-1.0/Install.command
+```
+
+脚本会在你的 Mac 上本地编译，并在需要时通过 Adobe 官方 UPIA 安装包内的 CCX 候选插件。如果缺少 Apple Command Line Tools，请先运行 `xcode-select --install`。首次安装时 Adobe 可能需要自己的安装工具或账号验证，请按照官方流程处理，不要绕过安全检查。目前尚未在一台全新的 Mac 上验证该安装器和 CCX。完整步骤（包括首次 Bridge 连接）见 ZIP 内的中英双语说明。
+
+### 备选方法：从仓库源码编译
+
+如果你希望自己编译软件，并通过 Adobe 的开发工具加载 Bridge，可以按以下步骤操作。
 
 1. 在仓库页面选择 Code → Download ZIP，解压后在终端进入项目目录。如果还没有 Apple Command Line Tools，先运行：
 
