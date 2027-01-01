@@ -35,11 +35,19 @@ bunrecord 只记录画布。它会在画画的间隙保存一张图片，最后�
 
 ### 首次安装测试包（下载 ZIP）
 
-下载上面的测试包，解压到 Downloads。保存文件，完全退出 Photoshop 和 bunrecord，然后在终端运行：
+下载上面的测试包，解压到任意位置。保存文件，完全退出 Photoshop 和 bunrecord。
+
+1. 打开终端（Terminal），输入 `bash` 并加一个空格，先不要按回车。
+2. 从 Finder 的解压文件夹里，把 `Install.command` 拖进终端，系统会自动填入完整路径。
+3. 按回车开始安装。
+
+例如，如果你解压到了 Downloads，也可以直接输入：
 
 ```bash
 bash ~/Downloads/bunrecord-1.0/Install.command
 ```
+
+Downloads 只是示例，不限制解压位置。请保持解压文件夹内的文件结构不变。不管解压到哪里，软件都会安装到 `~/Applications/bunrecord.app`。
 
 脚本会在你的 Mac 上本地编译，并在需要时通过 Adobe 官方 UPIA 安装包内的 CCX 候选插件。如果缺少 Apple Command Line Tools，请先运行 `xcode-select --install`。首次安装时 Adobe 可能需要自己的安装工具或账号验证，请按照官方流程处理，不要绕过安全检查。目前尚未在一台全新的 Mac 上验证该安装器和 CCX。完整步骤（包括首次 Bridge 连接）见 ZIP 内的中英双语说明。
 
