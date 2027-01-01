@@ -1,57 +1,100 @@
-# bunrecord 0.6 beta · by lidbun
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/bunrecord-light.svg">
+  <img src="assets/bunrecord-dark.svg" width="310" alt="bunrecord">
+</picture>
+
+<h1><img src="assets/readme/zh-headline.svg" alt="一个为 Photoshop 做的绘画过程录制工具"></h1>
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-Photoshop 2025 / macOS 本地绘画延时录制工具。只保留定时采样 Interval，优先保证绘画体验，不追求精准时间点或每笔一帧。目前已经在 Photoshop 26.5.0 上确认既有 Bridge 的 0.6 升级可运行；其他电脑和首次安装尚未验证。
+我平时用 Photoshop 画画，想把一张图从草稿到完成的过程记录下来，但不太想把整个桌面也录进去。有时候录屏还会影响画画的流畅度，所以就做了这个小工具。
 
-## 采样行为
+bunrecord 只记录画布。它会在画画的间隙保存一张图片，最后把这些图片导出成延时视频。如果正好还在落笔，就等一等再采集，不用为了凑帧数打断画画。
 
-- Interval（秒）是目标采样间隔。默认 60 秒；不是固定时间点强制截图。
-- 自动采样仅在 Photoshop 位于前台且最近约 2 秒没有检测到鼠标/数位笔按压、拖动、滚轮或键盘操作时开始。开始录制后的基准帧也等待该条件。
-- 如果正在画画、正在使用工具或已有采样处理，则推迟，只有一项待处理采样；不在忙完之后批量补帧。如果请求发出后检测到重新操作或切换应用，则取消尚未完成的交换请求。短有效期以及 Bridge 的短 modal 等待进一步减少迟来的采样。
-- Auto-pause after 10s 开启时，仅累计绘画活动及随后短暂的活动窗口；超过约 10 秒无操作自动暂停，继续绘画自动恢复。需要时在停笔后采集最后一帧。关闭此选项时仍保留停笔保护，不保证持续绘画时按固定周期采样。
-- UXP Imaging API 直接读取合成画布；不复制、关闭、保存或修改 PSD，不合并图层，不采用旧版会切换窗口的脚本采集方法。JPEG 编码和写盘在独立 App 后台执行。
+**1.0** · macOS · [MIT 开源协议](LICENSE)
 
-## 首次安装（开发者源码预览）
+<h2><img src="assets/readme/zh-features.svg" alt="功能"></h2>
 
-1. 如未安装 Apple Command Line Tools，运行 `xcode-select --install`。
-2. 在仓库目录执行 `bash Build.command`，脚本会本地编译并自测，生成 `dist/bunrecord.app` 与专用 Bridge 目录，不安装 Photoshop 插件，不覆盖已有 App。
-3. 使用 Adobe 官方 UXP Developer Tool 加载 `plugin/manifest.json`，或按[官方 CCX 打包指南](https://developer.adobe.com/photoshop/uxp/guides/distribution/packaging-your-plugin/)创建分发包。首次安装/开发工具可能需要 Adobe 软件或账户；本地录制无 Creative Cloud 网络依赖。不要绕过安装与许可检查。
-4. 在 Photoshop 的 Plugins → bunrecord Bridge → Connect to bunrecord 中选择 `~/Library/Application Support/bunrecord/bridge-v1`。
-5. 打开 `dist/bunrecord.app`，选择测试 PSD 和项目文件夹，先点击 Capture frame。不要同时加载开发版和旧的已安装 Bridge。
+- 只记录画布，不录制 Photoshop 工具栏、桌面和光标；缩放画布也不会改变录制画面。
+- 可以自行设置采样间隔，尽量在停笔时采集。
+- 10 秒无操作自动暂停，继续画画时自动恢复。
+- 图片以 JPEG 保存在本地，可以导出为 MP4。
+- 支持英文和简体中文界面。
 
-目前还没有经过实机验证的全新一键安装包，此流程是开发者源码预览。
+<h2><img src="assets/readme/zh-requirements.svg" alt="安装前请先确认"></h2>
 
-## 安装（已有 bunrecord 0.4 或 0.5）
+- **目前只支持 macOS。** 软件使用 Swift、AppKit 及 macOS 专用接口，最低构建目标为 macOS 12。
+- 我在自己的 Mac 上使用 Photoshop 2025（26.5.0）和已安装的 Bridge 测试过，其他电脑和 Photoshop 版本还没有验证。
+- **暂不支持 Windows 和 Linux。** 这两个平台的用户如果希望运行它，需要自行移植 macOS 专用代码，并在兼容的 Photoshop 环境下编译；当前源码不能直接在 Windows 或 Linux 上编译运行。
 
-1. 保存 Photoshop 文件，使用 Command-Q 完全退出 Photoshop 和 bunrecord。
-2. 解压 ZIP 到 Downloads，在 Terminal 运行：
+<h2><img src="assets/readme/zh-installation.svg" alt="安装方法"></h2>
+
+### 第一次使用 bunrecord
+
+现在公开的是源码，还不是一个完整的一键安装包。我还没有在另一台 Mac 上测试过从零开始安装的流程。
+
+1. 在仓库页面选择 Code → Download ZIP，解压后在终端进入项目目录。如果还没有 Apple Command Line Tools，先运行：
+
    ```bash
-   bash ~/Downloads/bunrecord-0.6/Install.command
+   xcode-select --install
    ```
-3. 安装器验证 Bridge 源码版本，先本机编译、自测并签名，再备份旧 App 和 Bridge 源码并升级。已录制项目不变。**不启动或安装 Creative Cloud，不使用 UPIA，不重新注册插件。** 不更改软件授权或系统安全设置。
-4. 打开 Photoshop 2025 与 bunrecord。已有 bridge-v1 文件夹的授权保留；若未连接，才在 Plugins → bunrecord Bridge → Connect to bunrecord 选择：
+
+2. 编译软件：
+
+   ```bash
+   bash Build.command
    ```
+
+   编译和自测成功后，软件会出现在 `dist/bunrecord.app`。这一步不会安装或替换 Photoshop 插件。
+
+3. 使用 Adobe UXP Developer Tool 加载 `plugin/manifest.json`。如需将插件打包为 CCX，可以参考 [Adobe 官方打包说明](https://developer.adobe.com/photoshop/uxp/guides/distribution/packaging-your-plugin/)。首次安装时可能需要 Adobe 的开发工具或账户，但 bunrecord 本身不会把录制内容上传到 Creative Cloud。
+4. 在 Photoshop 打开已经保存在本地的 PSD 或 PSB，找到 **Plugins → bunrecord Bridge → Connect to bunrecord**。弹出文件夹窗口后按 Command-Shift-G，输入：
+
+   ```text
    ~/Library/Application Support/bunrecord/bridge-v1
    ```
 
-## 测试
+5. 打开 `dist/bunrecord.app`，选择一个录制项目文件夹，先点击 **Capture frame（立即采样）**，确认图片能够正常保存。
 
-先打开一张测试 PSD/PSB，选择空项目目录，点击 Capture frame 检查帧数与画面。建议先使用 Interval 30 或 60 秒、Long edge 1280 px、FPS 24、开启 Auto-pause after 10s。测试连续画线、停笔两秒、继续绘画、停笔十秒和恢复；帧数可能少于固定时间采样，但绘画优先。若仍卡顿，请发来具体操作、采集尺寸及 Connection status；不要在重要画稿上首次测试。
+### 之前已安装兼容的 bunrecord Bridge
 
-## 限制
+完全退出 Photoshop 和 bunrecord，在项目目录运行：
 
-- Adobe Photoshop 26.5 的 getPixels 在实际插件调用中要求 modal scope。已缩短进入 scope 的等待，并尽可能在无操作时采集，但无法保证一旦已开始的读取能马上中断，也不能保证完全零卡顿。大型分层 PSD 或特殊驱动可能仍有延迟。
-- 只使用系统聚合输入时间和鼠标按钮状态，不安装全局事件监听器，不读取坐标、笔压力或键盘内容。数位笔驱动是否完整暴露这些状态，需要真机验证。指针悬停移动本身不算绘画输入。
-- 此开发环境没有 macOS/Photoshop。Bridge 的 Node 模拟测试已通过，包括过期请求、延迟进入 modal、错误文档和无文件 I/O 的 modal；Swift App 会在用户 Mac 本地编译并执行自测，尚未实际验证新版在 Photoshop 的性能。
-- 保持原有本地授权，使用 bridge-v1 交换文件；不发送网络请求。原始 JPEG 帧及导出 MP4 保存在用户指定的位置。
-- 回退：退出两程序，旧 App 保存在 ~/Applications/bunrecord-backup-*.app，旧 Bridge 源码保存在 ~/Library/Application Support/bunrecord/plugin-backups/。不需要删除或移动项目。
+```bash
+bash Install.command
+```
 
+这是旧安装的升级脚本，会检查 Bridge、重新编译并备份旧版本。第一次安装请不要用这个脚本，也不要同时加载两个 Bridge。
 
-## 项目状态
+<h2><img src="assets/readme/zh-usage.svg" alt="开始录制"></h2>
 
-源码位于 source/ 与 plugin/，模拟测试位于 tests/，字标位于 assets/。旧 Bridge 保留原插件 ID 与版本，以维持此前的授权；仓库发行版本是 App 的版本。非 Adobe 官方产品。
+建议先拿一张不重要的 PSD 试一下。我会从以下设置开始：
 
-## 开源许可
+| 设置 | 建议值 |
+| --- | --- |
+| Interval（采样间隔） | 30–60 秒 |
+| Long edge（图片长边） | 1280 px |
+| FPS（视频帧率） | 24 |
+| Auto-pause after 10s（自动暂停） | 开启 |
 
-本项目采用 [MIT License](LICENSE)。字标使用 Space Grotesk Regular，字体许可见 [assets/TYPEFACE-LICENSE.txt](assets/TYPEFACE-LICENSE.txt)。
+每张画最好使用单独的项目文件夹。点击开始录制后，切回 Photoshop 正常画画就好。画完暂停录制，导出 MP4，原始 JPEG 图片也会保留。
+
+采样间隔不代表到了那个时间就一定要截图。软件会等待约两秒的操作间隙，如果你又开始画了，有可能跳过这次采集。对我来说，少拍几张比笔刷卡一下更值得。
+
+<h2><img src="assets/readme/zh-privacy.svg" alt="性能和隐私"></h2>
+
+插件通过 Photoshop 的 Imaging API 读取画布像素，不需要复制、关闭或保存 PSD，也不合并图层或切换文档窗口。图片编码和写入文件由独立的软件在后台完成。
+
+不过读取像素还是要占用 Photoshop 的一些资源。我没法保证所有画布都完全不卡，尤其是图层很多的大文件，或者不同的数位板驱动。
+
+软件只查看系统的操作时间和鼠标按键状态，用来判断是否正在画画。不记录键盘内容、光标坐标或笔压，也不会发送网络请求。
+
+如果你在其他配置上试用了 bunrecord，欢迎到 [Issues](https://github.com/lidbun/bunrecord/issues) 告诉我你的 macOS、Photoshop 版本和遇到的问题。请不要上传自己的私密画稿或个人文件路径。
+
+<h2><img src="assets/readme/zh-license.svg" alt="开源许可"></h2>
+
+本项目使用 [MIT 开源协议](LICENSE)，字标使用 Space Grotesk Regular（[字体许可](assets/TYPEFACE-LICENSE.txt)）。
+
+[更新记录](CHANGELOG.md) · [软件源码](source/) · [插件源码](plugin/)
+
+由 [lidbun](https://github.com/lidbun) 独立制作，非 Adobe 官方产品。
