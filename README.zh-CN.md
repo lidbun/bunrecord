@@ -7,9 +7,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-我平时用 Photoshop 画画，想把一张图从草稿到完成的过程记录下来，但不太想把整个桌面也录进去。有时候录屏还会影响画画的流畅度，所以就做了这个小工具。
-
-bunrecord 只记录画布。它会在画画的间隙保存一张图片，最后把这些图片导出成延时视频。如果正好还在落笔，就等一等再采集，不用为了凑帧数打断画画。
+bunrecord 是一款为 Photoshop 绘画创作者开发的延时录制工具，无需连接 Adobe Creative Cloud 即可使用，所有录制均在本地完成。
 
 **1.0** · macOS · [MIT 开源协议](LICENSE)
 

@@ -7,9 +7,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-I draw in Photoshop a lot and wanted a simple way to record how an illustration comes together. I didn't want to record my entire screen, and I didn't want the recorder to interrupt my brushwork. That's why I made bunrecord.
-
-It saves snapshots of your canvas while you work, then turns them into a timelapse. If you're in the middle of drawing, it waits for a quieter moment instead of insisting on a frame.
+bunrecord is a timelapse recording tool made for artists who draw and paint in Photoshop. It works without connecting to Adobe Creative Cloud, and all recordings are saved locally.
 
 **1.0** · macOS · [MIT License](LICENSE)
 
