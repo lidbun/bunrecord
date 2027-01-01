@@ -94,7 +94,7 @@ Try it on a spare PSD first. These are the settings I'd start with:
 
 | Setting | Suggested value |
 | --- | --- |
-| Interval | 30–60 seconds |
+| Interval | 2–10 seconds |
 | Long edge | 1280 px |
 | FPS | 24 |
 | Auto-pause after 10s | On |

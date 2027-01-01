@@ -94,7 +94,7 @@ bash Install.command
 
 | 设置 | 建议值 |
 | --- | --- |
-| Interval（采样间隔） | 30–60 秒 |
+| Interval（采样间隔） | 2–10 秒 |
 | Long edge（图片长边） | 1280 px |
 | FPS（视频帧率） | 24 |
 | Auto-pause after 10s（自动暂停） | 开启 |
