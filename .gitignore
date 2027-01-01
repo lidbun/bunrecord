@@ -1,0 +1,16 @@
+dist/
+.DS_Store
+*.app/
+*.ccx
+*.psd
+*.psb
+frames/
+session.json
+bridge.json
+request.json
+ready.json
+pixels-*.rgb
+reply-*.json
+*.mp4
+*.zip
+*.bak
