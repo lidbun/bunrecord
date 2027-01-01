@@ -47,7 +47,7 @@ bash ~/Downloads/bunrecord-1.0/Install.command
 
 Downloads is only an example; the extracted folder can be anywhere. Keep the files inside that folder together. The app is installed in `~/Applications/bunrecord.app`, regardless of where the ZIP was extracted.
 
-The script builds bunrecord on your Mac and uses Adobe's official UPIA tool to install the included CCX candidate when needed. If Apple's Command Line Tools are missing, run `xcode-select --install` and try again. Adobe may require its own installer or sign-in; don't bypass its checks. The new installer and CCX package have not yet been validated on a clean Mac. See the bilingual README included in the ZIP for the full steps, including the one-time Bridge connection.
+The script builds bunrecord on your Mac and uses Adobe's official UPIA tool to install the included CCX candidate when needed. If Apple's Command Line Tools are missing, run `xcode-select --install` and try again. The new installer and CCX package have not yet been validated on a clean Mac. See the bilingual README included in the ZIP for the full steps, including the one-time Bridge connection.
 
 ### Alternative: build from the repository
 
