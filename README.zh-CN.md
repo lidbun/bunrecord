@@ -5,13 +5,13 @@
 
 <h1><img src="assets/readme/zh-headline.svg" alt="一个为 Photoshop 做的绘画过程录制工具"></h1>
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+[![English](assets/readme/link-en.svg)](README.md) [![简体中文](assets/readme/link-zh.svg)](README.zh-CN.md)
 
 bunrecord 是一款为 Photoshop 绘画创作者开发的延时录制工具，无需连接 Adobe Creative Cloud 即可使用，所有录制均在本地完成。
 
 **1.0** · macOS · [MIT 开源协议](LICENSE)
 
-**[下载 bunrecord 1.0 macOS 首次安装测试包（ZIP）](https://raw.githubusercontent.com/lidbun/bunrecord/main/downloads/bunrecord-1.0-macOS-test.zip)**
+[![下载 bunrecord 1.0 macOS 首次安装测试包（ZIP）](assets/readme/download-zh.svg)](https://raw.githubusercontent.com/lidbun/bunrecord/main/downloads/bunrecord-1.0-macOS-test.zip)
 
 现在可以下载试用了。录制程序已经在我自己的 Mac 和 Photoshop 2025 上跑通，但这一整套首次安装流程还没有在另一台 Mac 上测试过。
 

@@ -5,13 +5,13 @@
 
 <h1><img src="assets/readme/en-headline.svg" alt="A quiet canvas recorder for Photoshop."></h1>
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+[![English](assets/readme/link-en.svg)](README.md) [![简体中文](assets/readme/link-zh.svg)](README.zh-CN.md)
 
 bunrecord is a timelapse recording tool made for artists who draw and paint in Photoshop. It works without connecting to Adobe Creative Cloud, and all recordings are saved locally.
 
 **1.0** · macOS · [MIT License](LICENSE)
 
-**[Download bunrecord 1.0 for macOS — installation preview (ZIP)](https://raw.githubusercontent.com/lidbun/bunrecord/main/downloads/bunrecord-1.0-macOS-test.zip)**
+[![Download bunrecord 1.0 for macOS — installation preview (ZIP)](assets/readme/download-en.svg)](https://raw.githubusercontent.com/lidbun/bunrecord/main/downloads/bunrecord-1.0-macOS-test.zip)
 
 This first-install package is available for anyone who'd like to try it. The recorder works on my own Mac with Photoshop 2025; the complete installer hasn't been tested on another Mac yet.
 
