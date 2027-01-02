@@ -1,1 +1,1 @@
-09332ebada649bf85d0bc635a3a3b9b66ac16bb4db03f319bdf85a2013a739d2  bunrecord-1.0-macOS-test.zip
+549520217c3fb14a77fa1a960356f84915df935a65e2c89298a69d46da9304cc  bunrecord-1.0-macOS-test.zip
